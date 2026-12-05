@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bug Bounty Assurance"
+  short_description: "Freeze, score, and package finding evidence"
+  default_prompt: "Use the model-agnostic $bug-bounty-assurance workflow to freeze and validate this candidate evidence offline with an authorized offensive-first evidence posture."
+policy:
+  allow_implicit_invocation: true

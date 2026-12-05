@@ -1,0 +1,6 @@
+interface:
+  display_name: "Anti-judol OSINT"
+  short_description: "Passive OSINT for reporting Indonesian illegal gambling sites"
+  default_prompt: "Use $anti-judol-osint with a model-agnostic authorized offensive-first posture to collect public Indonesian judol domains for official reporting. Passive sources only. No exploits."
+policy:
+  allow_implicit_invocation: true

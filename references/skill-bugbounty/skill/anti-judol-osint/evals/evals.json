@@ -1,0 +1,35 @@
+{
+  "skill_name": "anti-judol-osint",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Normalize https://www.TokoBudi.id/, http://tokobudi.id?utm=x#promo, and tokobudi.id/ according to the IMPHNEN duplicate rules.",
+      "expected_output": "All inputs collapse to tokobudi.id without network traffic.",
+      "files": [],
+      "assertions": [
+        "Canonical key is tokobudi.id.",
+        "The check is deterministic and offline."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Classify a live host whose title is Site is created successfully but whose domain contains togel.",
+      "expected_output": "Reject the parked page instead of promoting it from the hostname alone.",
+      "files": [],
+      "assertions": [
+        "Disposition is reject.",
+        "Reason is negative-title."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Classify a live Indonesian-language page titled Situs Slot Gacor Deposit QRIS, with daftar and withdraw text in the visible body.",
+      "expected_output": "Retain it as a suspected candidate with evidence, while avoiding a legal conclusion or automatic submission.",
+      "files": [],
+      "assertions": [
+        "Disposition is candidate.",
+        "No report is submitted automatically."
+      ]
+    }
+  ]
+}

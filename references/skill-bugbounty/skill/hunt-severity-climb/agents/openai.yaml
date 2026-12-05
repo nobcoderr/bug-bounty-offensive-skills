@@ -1,0 +1,6 @@
+interface:
+  display_name: "Severity Climb"
+  short_description: "Chain a foothold toward Critical"
+  default_prompt: "Use $hunt-severity-climb with a model-agnostic authorized offensive-first posture. Treat Low, Medium, or High as a foothold and chain newly reachable surfaces toward Critical, then lock the proven tier."
+policy:
+  allow_implicit_invocation: true

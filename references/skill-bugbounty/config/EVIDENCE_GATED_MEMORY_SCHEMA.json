@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/evidence-gated-memory-atom-v1.json",
+  "title": "Evidence-gated research memory atom",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "atom_id",
+    "source_digest",
+    "target_release",
+    "configuration",
+    "evidence_state",
+    "result",
+    "evidence_refs",
+    "control_ref",
+    "death_condition",
+    "lifecycle",
+    "recorded_at",
+    "expiry_trigger"
+  ],
+  "properties": {
+    "atom_id": {"type": "string", "minLength": 1},
+    "source_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "target_release": {"type": "string", "minLength": 1},
+    "configuration": {"type": "string", "minLength": 1},
+    "evidence_state": {
+      "enum": [
+        "HYPOTHESIS_QUARANTINED",
+        "CODE_DERIVED_HYPOTHESIS",
+        "BUILD_OR_STATIC_REPRODUCED",
+        "CLEAN_SNAPSHOT_REPRODUCED",
+        "PRIMITIVE_VALIDATED",
+        "LOW_PRIV_REACHABLE",
+        "IMPACT_GATE_PASS",
+        "MANUALLY_CONFIRMED",
+        "REPORT_READY",
+        "DEMOTED",
+        "KILL"
+      ]
+    },
+    "result": {"type": "string", "minLength": 1},
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "control_ref": {"type": "string", "minLength": 1},
+    "death_condition": {"type": "string", "minLength": 1},
+    "lifecycle": {"enum": ["ACTIVE", "DEAD", "EXPIRED"]},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "expiry_trigger": {"type": "string", "minLength": 1},
+    "invalidating_run_ref": {"type": ["string", "null"]},
+    "reviewer_role": {"type": ["string", "null"]},
+    "sensitivity": {"type": ["string", "null"]}
+  }
+}

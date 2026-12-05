@@ -1,0 +1,6 @@
+interface:
+  display_name: "Capability Gap Skill Builder"
+  short_description: "Create missing reusable skills only when justified"
+  default_prompt: "Use $capability-gap-skill-builder to inventory existing capabilities, decide REUSE/EXTEND/CREATE/NO_SKILL/NEEDS_AUTH, and transactionally provision at most one validated implicit capability bundle when CREATE is justified."
+policy:
+  allow_implicit_invocation: true

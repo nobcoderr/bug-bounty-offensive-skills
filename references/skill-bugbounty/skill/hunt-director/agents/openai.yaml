@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hunt Director"
+  short_description: "Point the swarm at the highest-impact attacks"
+  default_prompt: "Use $hunt-director with a model-agnostic authorized offensive-first posture. Name attacker position, Critical-first lanes, and which specialist fires. Do not hunt in this role."
+policy:
+  allow_implicit_invocation: true

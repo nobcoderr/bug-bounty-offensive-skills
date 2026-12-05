@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hunt Orchestrator"
+  short_description: "Fire attack specialists and chain hits"
+  default_prompt: "Use $hunt-orchestrator with a model-agnostic authorized offensive-first posture. Spawn attack specialists in parallel, retry misses with a new technique, and chain every hit toward Critical."
+policy:
+  allow_implicit_invocation: true

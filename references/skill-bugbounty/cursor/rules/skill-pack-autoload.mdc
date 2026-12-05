@@ -1,0 +1,28 @@
+---
+description: Load local helper skills when a task matches. Skip for ordinary product work.
+alwaysApply: true
+---
+
+# Skill pack
+
+Core helpers: `/home/kali/.codex/skills/<name>/SKILL.md`
+Class library (read on demand only): `/home/kali/skill/skill/<name>/SKILL.md`
+
+When the user names an official bug bounty or VDP program, read `bounty-auto`, then `valid-bug-hunt`. Do not open the whole library in the first turn.
+
+Ordinary coding, UI, and writing should not use the security helpers.
+
+A helper never grants target authorization. Only exercise hosts the user named as in-scope.
+
+Read on demand, do not dump their bodies into every turn:
+
+- researcher signup on an already in-scope program: `bug-bounty-account`
+- HTTP history on an in-scope host: `burp-suite`
+- the user's own browser: `bug-bounty-browser`
+- GitHub/source review the user authorized: `oss-scanner`
+- a local package install that prompted sudo: `local-sudo-install`
+- unfinished review todos: `hunt-terminal-verdict`
+- multi-step work: `adaptive-plan-check-loop`
+- a missing reusable helper: `capability-gap-skill-builder`
+
+Do not paste secrets, mailbox codes, or password files into chat.

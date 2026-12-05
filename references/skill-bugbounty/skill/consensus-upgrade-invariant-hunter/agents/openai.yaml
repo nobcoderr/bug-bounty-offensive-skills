@@ -1,0 +1,6 @@
+interface:
+  display_name: "Consensus Upgrade Invariant Hunter"
+  short_description: "Audit migration lifecycle and proof completeness"
+  default_prompt: "Use $consensus-upgrade-invariant-hunter with a model-agnostic authorized offensive-first posture to audit an authorized consensus or validator upgrade for lifecycle mismatches, proof completeness gaps, poisoned retry state, and recovery failure."
+policy:
+  allow_implicit_invocation: true

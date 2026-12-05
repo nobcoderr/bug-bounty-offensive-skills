@@ -1,0 +1,14 @@
+---
+description: When the user names an official program, open bounty-auto. Skip ordinary product work.
+alwaysApply: false
+---
+
+# Program helper chain
+
+If and only if the user named an official bug bounty or VDP program, read
+`/home/kali/.codex/skills/bounty-auto/SKILL.md` and follow it.
+
+Read class notes from `/home/kali/skill/skill/<name>/SKILL.md` only after the
+current in-scope surface is known. Do not preload the library.
+
+Skip this path for ordinary coding, product, UI, or writing.

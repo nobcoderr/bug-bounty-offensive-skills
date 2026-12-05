@@ -1,0 +1,15 @@
+---
+description: Do not give a final review conclusion while todos or lanes are still working
+alwaysApply: true
+---
+
+# Terminal verdict lock
+
+Do not write a final review conclusion while any todo is `pending` or
+`in_progress`, or a helper lane is still running.
+
+Short progress updates are allowed. A closing summary is not.
+
+Emit at most one closing message, after every todo is `completed` or
+`cancelled`. If a conclusion was sent early and work continued, that
+conclusion is void; finish the remaining work first.
