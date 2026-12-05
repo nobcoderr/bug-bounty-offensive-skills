@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "pack_root": "references/skill-bugbounty",
+  "core": [
+    {"id": "core-exploit-chain", "lane": "chain", "vendor": "skill/compositional-exploit-chain-hunter/SKILL.md", "always": true},
+    {"id": "core-impact-gate", "lane": "impact", "vendor": "skill/program-impact-boundary-gate/SKILL.md", "always": true},
+    {"id": "core-verdict", "lane": "verdict", "vendor": "skill/hunt-terminal-verdict/SKILL.md", "always": true},
+    {"id": "core-prior-art", "lane": "prior-art", "vendor": "skill/hunt-scope-exhaustion/SKILL.md", "always": true}
+  ],
+  "routes": [
+    {"id": "recon", "lane": "recon", "vendor": "skill/recon-toolkit/SKILL.md", "triggers": ["recon", "subdomain", "attack surface", "crawl", "discover"], "evidence": ["subdomain list", "certificate transparency", "new host", "scope list"]},
+    {"id": "blackbox", "lane": "blackbox", "vendor": "skill/authorized-black-box-web-tester/SKILL.md", "triggers": ["web app", "api", "black box", "endpoint", "http"], "evidence": ["endpoint", "swagger", "postman", "js bundle", "two accounts"]},
+    {"id": "source-review", "lane": "source", "vendor": "skill/expert-source-code-bug-hunter/SKILL.md", "triggers": ["source", "repository", "code review", "diff", "patch", "commit"], "evidence": ["repository", "pull request", "diff", "function", "call graph"]},
+    {"id": "authz-idor", "lane": "class", "vendor": "skill/hunt-idor/SKILL.md", "triggers": ["idor", "bola", "authorization", "access control", "tenant", "object reference", "permission"], "evidence": ["two accounts", "second tenant", "object id", "uuid", "share link", "export"]},
+    {"id": "auth-session", "lane": "class", "vendor": "skill/hunt-auth-bypass/SKILL.md", "triggers": ["auth", "login", "session", "password reset", "token", "otp", "mfa", "sso", "account takeover", "ato"], "evidence": ["login flow", "reset link", "session cookie", "otp code", "mfa prompt", "sso callback"]},
+    {"id": "xss", "lane": "class", "vendor": "skill/hunt-xss/SKILL.md", "triggers": ["xss", "script injection", "html injection", "dom", "innerhtml", "markdown"], "evidence": ["reflected parameter", "stored field", "rendered html", "javascript context", "second browser"]},
+    {"id": "sqli", "lane": "class", "vendor": "skill/hunt-sqli/SKILL.md", "triggers": ["sql", "sqli", "orm", "query", "database"], "evidence": ["filter parameter", "sort parameter", "error message", "union", "time delay"]},
+    {"id": "nosqli", "lane": "class", "vendor": "skill/hunt-nosqli/SKILL.md", "triggers": ["nosql", "mongo", "operator injection"], "evidence": ["json body", "query object", "dollar operator"]},
+    {"id": "ssrf", "lane": "class", "vendor": "skill/hunt-ssrf/SKILL.md", "triggers": ["ssrf", "server-side request", "webhook", "fetch url", "image proxy"], "evidence": ["url parameter", "webhook test", "avatar fetch", "metadata", "169.254.169.254"]},
+    {"id": "rce-chain", "lane": "chain", "vendor": "skill/modern-rce-chain-hunter/SKILL.md", "triggers": ["rce", "remote code", "command injection", "deserialization", "ssti", "gadget"], "evidence": ["template", "eval", "unserialize", "exec", "child process", "expression language"]},
+    {"id": "deserialization", "lane": "class", "vendor": "skill/hunt-deserialization/SKILL.md", "triggers": ["deserialization", "pickle", "unmarshal", "yaml load", "serialized"], "evidence": ["cookie", "cache value", "job payload", "session blob"]},
+    {"id": "ssti", "lane": "class", "vendor": "skill/hunt-ssti/SKILL.md", "triggers": ["ssti", "template injection", "jinja", "twig", "freemarker", "handlebars"], "evidence": ["template preview", "custom email", "report template", "expression field"]},
+    {"id": "file-path", "lane": "class", "vendor": "skill/hunt-lfi/SKILL.md", "triggers": ["lfi", "path traversal", "file read", "download", "upload"], "evidence": ["filename parameter", "download route", "archive extraction", "multipart", "attachment"]},
+    {"id": "upload", "lane": "class", "vendor": "skill/hunt-file-upload/SKILL.md", "triggers": ["upload", "multipart", "avatar", "attachment", "content type"], "evidence": ["multipart form", "filename", "mime type", "s3 bucket", "presigned url"]},
+    {"id": "logic-race", "lane": "class", "vendor": "skill/hunt-business-logic/SKILL.md", "triggers": ["business logic", "race condition", "coupon", "refund", "balance", "limit", "toctou"], "evidence": ["wallet", "coupon", "credits", "plan change", "parallel requests", "idempotency"]},
+    {"id": "cache", "lane": "class", "vendor": "skill/hunt-cache-poison/SKILL.md", "triggers": ["cache", "cdn", "poison", "host header", "x-forwarded", "cache deception"], "evidence": ["cdn", "x-cache", "cache-control", "varnish", "cloudflare", "akamai"]},
+    {"id": "smuggling", "lane": "class", "vendor": "skill/hunt-http-smuggling/SKILL.md", "triggers": ["smuggling", "request smuggling", "chunked", "content-length"], "evidence": ["reverse proxy", "load balancer", "h2 front end", "transfer-encoding"]},
+    {"id": "jwt-oauth", "lane": "class", "vendor": "skill/hunt-jwt-crypto/SKILL.md", "triggers": ["jwt", "oauth", "oidc", "saml", "sso", "token signature", "jwks"], "evidence": ["access token", "id token", "redirect_uri", "jwks endpoint", "saml assertion", "idp metadata"]},
+    {"id": "csrf", "lane": "class", "vendor": "skill/hunt-csrf/SKILL.md", "triggers": ["csrf", "samesite", "state changing"], "evidence": ["cookie auth", "form post", "json endpoint", "no csrf token"]},
+    {"id": "cors", "lane": "class", "vendor": "skill/hunt-cors/SKILL.md", "triggers": ["cors", "postmessage", "window.opener", "cross-origin"], "evidence": ["access-control-allow-origin", "origin header", "iframe", "popup", "message event"]},
+    {"id": "graphql", "lane": "class", "vendor": "skill/hunt-graphql/SKILL.md", "triggers": ["graphql", "introspection", "mutation", "resolver", "schema"], "evidence": ["graphql endpoint", "schema dump", "persisted query", "apollo", "batch request"]},
+    {"id": "infoleak", "lane": "class", "vendor": "skill/hunt-source-leak/SKILL.md", "triggers": ["information disclosure", "info leak", "source leak", "debug", "stack trace", "source map", "exposed"], "evidence": ["500 error", "sourcemap", "git directory", "swagger", "actuator", "debug page"]},
+    {"id": "xxe", "lane": "class", "vendor": "skill/hunt-xxe/SKILL.md", "triggers": ["xxe", "xml external entity", "xml parser"], "evidence": ["xml body", "soap", "saml", "docx", "svg upload"]},
+    {"id": "dos", "lane": "class", "vendor": "skill/hunt-scope-exhaustion/SKILL.md", "triggers": ["dos", "denial of service", "resource exhaustion", "regex", "billion laughs", "stack overflow", "crash", "kills", "timeout", "memory"], "evidence": ["regex input", "zip upload", "xml", "pagination", "export", "no timeout", "worker", "oom", "stack overflow"]},
+    {"id": "cicd", "lane": "class", "vendor": "skill/github-actions-fork-trust-hunter/SKILL.md", "triggers": ["ci", "cd", "github actions", "pipeline", "supply chain", "dependency"], "evidence": ["workflow file", "pull_request_target", "fork", "artifact", "cache", "dockerfile", "lockfile"]},
+    {"id": "credentials", "lane": "class", "vendor": "skill/credential-exposure-capability-hunter/SKILL.md", "triggers": ["secret", "credential", "api key", "token leak", "env"], "evidence": ["js bundle", "ci log", "docker layer", "public bucket", "config file"]},
+    {"id": "payloads", "lane": "tooling", "vendor": "skill/payloadsallthethings/SKILL.md", "triggers": ["payload", "bypass", "waf", "encoding"], "evidence": ["waf block", "filter", "denylist", "sanitizer"]},
+    {"id": "mindset", "lane": "method", "vendor": "skill/redteam-mindset/SKILL.md", "triggers": ["stuck", "no finding", "methodology", "strategy", "coverage"], "evidence": ["no valid finding", "coverage gap", "exhausted lane"]},
+    {"id": "triage", "lane": "verdict", "vendor": "skill/triage-validation/SKILL.md", "triggers": ["triage", "validate", "duplicate", "informative", "not applicable", "severity"], "evidence": ["candidate", "repro", "program rules", "prior art"]},
+    {"id": "report", "lane": "output", "vendor": "skill/report-writing/SKILL.md", "triggers": ["report", "writeup", "submission", "draft", "title", "cvss"], "evidence": ["repro steps", "evidence pack", "impact statement"]},
+    {"id": "evidence", "lane": "output", "vendor": "skill/evidence-hygiene/SKILL.md", "triggers": ["evidence", "screenshot", "log", "redact", "reproduce"], "evidence": ["request dump", "response body", "timestamp", "account role"]}
+  ]
+}

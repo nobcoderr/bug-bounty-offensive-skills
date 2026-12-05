@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "note": "Machine-readable twin of references/SEVERITY_FLOOR.md. Used by scripts/verdict.py and the posture test suite.",
+  "levels": ["info", "low", "medium", "high", "critical"],
+  "floors": [
+    {"id": "preauth_rce", "capability": "pre-auth code execution on shared runtime", "floor": "critical", "escalate_to": "critical", "triggers": ["rce", "code execution", "pre-auth", "preauth", "remote code"]},
+    {"id": "auth_bypass_account", "capability": "auth bypass into another user's account", "floor": "critical", "escalate_to": "critical", "triggers": ["auth bypass", "account takeover", "ato", "forgot password", "reset token", "session fixation"]},
+    {"id": "cross_tenant_read", "capability": "cross-tenant read of private data at scale", "floor": "high", "escalate_to": "critical", "triggers": ["cross-tenant", "cross tenant", "tenant isolation", "idor", "bola", "object reference"]},
+    {"id": "sqli_read", "capability": "SQL injection reading another table", "floor": "high", "escalate_to": "critical", "triggers": ["sql injection", "sqli", "union select", "blind sql"]},
+    {"id": "ssrf_metadata", "capability": "SSRF reaching cloud metadata credentials", "floor": "high", "escalate_to": "critical", "triggers": ["ssrf", "metadata", "169.254.169.254", "imds", "server-side request"]},
+    {"id": "single_request_dos", "capability": "one request terminates or stalls the service", "floor": "high", "escalate_to": "critical", "triggers": ["process termination", "single request", "one request", "terminates", "kills", "crash", "stack overflow", "aborts the process", "stalls the service", "worker exhaustion"]},
+    {"id": "stored_xss_cross_user", "capability": "stored XSS in another user's session", "floor": "medium", "escalate_to": "high", "triggers": ["stored xss", "persistent xss", "cross-user"]},
+    {"id": "idor_single_object", "capability": "IDOR on a single non-sensitive object", "floor": "medium", "escalate_to": "high", "triggers": ["idor", "object reference", "bola", "insecure direct"]},
+    {"id": "priv_esc_in_tenant", "capability": "privilege escalation within a tenant", "floor": "medium", "escalate_to": "high", "triggers": ["privilege escalation", "role escalation", "viewer", "editor", "admin role"]},
+    {"id": "cache_poisoning", "capability": "cache poisoning of a shared response", "floor": "medium", "escalate_to": "high", "triggers": ["cache poisoning", "web cache", "cache key", "x-forwarded-host"]},
+    {"id": "jwt_forgery", "capability": "JWT or session forgery via verifier confusion", "floor": "high", "escalate_to": "critical", "triggers": ["jwt", "alg none", "signature bypass", "session forgery", "jwks"]},
+    {"id": "race_business_limit", "capability": "race condition exceeding a business limit", "floor": "medium", "escalate_to": "high", "triggers": ["race condition", "toctou", "double spend", "concurrent"]},
+    {"id": "arbitrary_file_read", "capability": "arbitrary file read", "floor": "medium", "escalate_to": "high", "triggers": ["arbitrary file read", "lfi", "path traversal", "directory traversal"]},
+    {"id": "open_redirect", "capability": "open redirect from a trusted origin", "floor": "low", "escalate_to": "medium", "triggers": ["open redirect", "redirect_uri", "return url"]},
+    {"id": "reflected_xss", "capability": "reflected XSS, self-only", "floor": "low", "escalate_to": "medium", "triggers": ["reflected xss", "xss"]},
+    {"id": "rate_limit", "capability": "missing rate limit on authentication", "floor": "low", "escalate_to": "medium", "triggers": ["rate limit", "brute force", "credential stuffing"]},
+    {"id": "info_disclosure", "capability": "information disclosure without capability", "floor": "low", "escalate_to": "medium", "triggers": ["information disclosure", "info leak", "source leak", "debug"]},
+    {"id": "subdomain_takeover", "capability": "subdomain takeover of an unused host", "floor": "low", "escalate_to": "medium", "triggers": ["subdomain takeover", "dangling cname", "unclaimed"]},
+    {"id": "dos", "capability": "denial of service requiring sustained load", "floor": "low", "escalate_to": "medium", "triggers": ["denial of service", "dos", "resource exhaustion", "uncontrolled resource"]},
+    {"id": "verbose_error", "capability": "verbose error or stack trace", "floor": "info", "escalate_to": "low", "triggers": ["stack trace", "verbose error", "debug page"]},
+    {"id": "hygiene", "capability": "header, TLS, or cookie hygiene nit", "floor": "info", "escalate_to": "info", "triggers": ["missing header", "csp", "hsts", "tls", "cookie flag"]}
+  ],
+  "escalation_checks": [
+    "lower_privilege_actor",
+    "additional_consumer",
+    "wider_scope",
+    "persistence"
+  ],
+  "env_ceilings": [
+    "dev_or_test_only",
+    "sandboxed_runtime",
+    "program_hard_cap",
+    "feature_flag_off",
+    "missing_third_party"
+  ]
+}
